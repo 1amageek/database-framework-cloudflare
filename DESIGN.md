@@ -423,3 +423,40 @@ feasibility scripts retain their recorded toolchain provenance and are not
 evidence for a different toolchain. Native host tests retain the existing
 pinned native toolchain. Exact native counts remain with the operating and
 harness owners.
+
+## Coordinated Release Contract
+
+Release 26.1026.0 consumes the published Framework, Kit and Storage 26.1026.0
+URL tags; the SQL conformance consumer also selects Client 26.1026.0. The
+Worker package version identifies the matching host artifact. The deployed
+reactor and its release gates retain Swift 6.4.0 with the matching standard
+and Embedded SDKs; portable evidence from another compiler is not a substitute.
+FIFO admission, opaque context/request ownership, budgets, shutdown and
+restart persistence remain the existing host contracts. The previously
+published StorageKit host package remains unchanged by this Swift dependency
+update. Only GH-hosted package publication is part of this release.
+
+The portable physical-equijoin witness follows the selected producer's retained
+entry contract in [SQLRelations](../database-framework/Sources/DatabaseEngine/QueryExecution/SQLRelations/DESIGN.md).
+One hundred non-null right keys require one hundred retained hash entries.
+The consumer proves the complete result under a 1,000-row budget, rejection
+under a 99-row budget and an empty ledger after both outcomes, rather than
+requiring the pre-optimization duplicate-copy count. Work-limit rejection
+continues to derive its limit from a successful invocation. No production
+resource limit or meter implementation changes.
+
+The verification application logs typed assertion identifiers and SQLSTATE
+diagnostics before rethrowing a failed verification probe. These fixture-only
+labels identify a failed contract without altering the production host's opaque
+application-failure mapping or converting rejection into success.
+
+Both Node reactor consumers install the same per-instance verification output
+writer. It delegates WASI validation first, copies only the validated output
+bytes at the evidence boundary and writes them to stderr, preserving stdout
+for the release gate's JSON measurements. The production WASI host is unchanged.
+
+The preparation witness also accepts the complete nine-row/sum-fifteen result
+under a 500-row budget after compact snapshot ownership. Its negative probe
+uses 99 rows against the one-hundred-row prewrite source and still requires
+typed resource rejection and a fully empty target after rollback. The existing
+late-error, subsequent-success and lexical-shadowing probes remain mandatory.

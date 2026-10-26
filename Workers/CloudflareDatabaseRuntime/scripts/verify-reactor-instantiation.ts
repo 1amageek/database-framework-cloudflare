@@ -1,3 +1,4 @@
+import { captureRuntimeOutput } from "./RuntimeVerificationOutput";
 import { readFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as waitForDelay } from "node:timers/promises";
@@ -51,10 +52,12 @@ async function verifyRuntime(): Promise<void> {
   const captureRuntimeAddressSpace: DatabaseRuntimeInstantiator = async (
     options
   ) => {
+    const captureOutputMemory = captureRuntimeOutput(options.wasi);
     const instance = await instantiateDatabaseRuntime(options);
     const addressSpace = instance.endpoints.memory;
     if (addressSpace instanceof WebAssembly.Memory) {
       instantiatedAddressSpace = addressSpace;
+      captureOutputMemory(addressSpace);
     }
     return instance;
   };

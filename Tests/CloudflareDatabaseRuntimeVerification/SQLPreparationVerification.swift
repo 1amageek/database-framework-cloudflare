@@ -124,9 +124,14 @@ enum SQLPreparationVerification {
         try await requireValues(context, sql: "SELECT COUNT(*),SUM(n) FROM preparation_snapshot_target",
             expected: [[.primitive(.int64(9)), .primitive(.int64(15))]])
         _ = try await context.executeSQLBlock("DELETE FROM preparation_snapshot_target", options: options)
+        _ = try await context.executeSQLBlock(prefix + "(7)",
+            options: blockOptions(budget: ExecutionBudget(maximumIntermediateRows: 500)))
+        try await requireValues(context, sql: "SELECT COUNT(*),SUM(n) FROM preparation_snapshot_target",
+            expected: [[.primitive(.int64(9)), .primitive(.int64(15))]])
+        _ = try await context.executeSQLBlock("DELETE FROM preparation_snapshot_target", options: options)
         do {
             _ = try await context.executeSQLBlock(prefix + "(7)",
-                options: blockOptions(budget: ExecutionBudget(maximumIntermediateRows: 500)))
+                options: blockOptions(budget: ExecutionBudget(maximumIntermediateRows: 99)))
             throw RuntimeVerificationError.graphAssertion("snapshot-row-rejection-required")
         } catch let failure as SQLExecutionFailure {
             guard failure.diagnostic.sqlState == "54000", failure.diagnostic.category == .resource else { throw failure }

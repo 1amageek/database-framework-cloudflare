@@ -104,8 +104,8 @@ enum SQLRelationalVerification {
                 timeoutMilliseconds: 30_000),
                 monotonicClock: invocation.container.monotonicClock)
         }
-        func execute(_ count: Int) async throws -> UInt64 {
-            let work = meter(100_000)
+        func execute(_ count: Int, intermediateRows: UInt32? = nil) async throws -> UInt64 {
+            let work = meter(100_000, intermediateRows: intermediateRows)
             let response = try await invocation.query(selected, meter: work)
             try require(response.rows.count == count && response.continuation == nil,
                 "physical-equality-join-complete-rows")
@@ -131,12 +131,15 @@ enum SQLRelationalVerification {
         try await invocation.context.save()
         let full = try await execute(100)
         try require(full < half * 3, "physical-equality-join-bounded-candidates")
-        let rowLimited = meter(100_000, intermediateRows: 1_000)
+        _ = try await execute(100, intermediateRows: 1_000)
+        // One hundred non-null keys require at least one hundred retained hash entries.
+        let rowMaximum: UInt32 = 99
+        let rowLimited = meter(100_000, intermediateRows: rowMaximum)
         do {
             _ = try await invocation.query(selected, meter: rowLimited)
             throw Failure.assertion("physical-equality-join-row-limit-must-fail")
         } catch DatabaseWorkLimitError.maximumIntermediateRows(_, let consumed, let requested, let maximum) {
-            try require(maximum == 1_000 && consumed <= maximum && requested > maximum - consumed,
+            try require(maximum == rowMaximum && consumed <= maximum && requested > maximum - consumed,
                 "physical-equality-join-row-limit-cause")
         }
         try released(rowLimited, "physical-equality-join-row-limit-release")
