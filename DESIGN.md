@@ -283,7 +283,7 @@ falsifies it.
 | the reactor builds and runs on the pinned Embedded WASM SDK | `scripts/verify-runtime-feasibility.sh` with the matching `_wasm-embedded` SDK |
 | portable SQL semantics S05 through S17 hold in standard and Embedded reactors, including reopen restoration | `scripts/verify-sql-conformance.sh` over the `Verification/SQLConformance` measurement package, which stays outside the release package graph |
 | SQL preparation remains bounded without per-expression scheduling workarounds; lexical names, ordering authority, one budget and atomic failure remain intact | The versioned `SQLPreparationVerification` and `SQLExecutionOptimizationVerification` fixtures run through `sql:preparation` and `sql:optimization` in both reactor instantiation gates, with unchanged stack settings. Fixtures require exact values, typed failures, rollback and subsequent successful work before returning their verified responses. The snapshot-sharing group requires100 source rows/eight writable CTEs to fit1000 intermediate rows, rejects500 rows, preserves nested external/local WITH bindings, and retains awaited shutdown/restart. Sharing rules remain owned by Framework QueryExecution. |
-| graph-enabled SQL `SPARQL()` rewriting, direct SPARQL, typed producer positions, structural-limit rejection and post-failure reuse hold in the reactor | `scripts/verify-standard-wasm-graph.sh` (standard WASI, Swift 6.4.0 release) and `scripts/verify-runtime-feasibility.sh` (Embedded WASI without debug information, Swift 6.4.0 release), both through the `sql:graph` invocation; graph-enabled Embedded debug builds do not terminate before a 6.4.x release containing swiftlang/swift#93133 |
+| graph-enabled SQL `SPARQL()` rewriting, direct SPARQL, typed producer positions, structural-limit rejection and post-failure reuse hold in the reactor | `scripts/verify-standard-wasm-graph.sh` (standard WASI, Swift 6.4.1 release) and `scripts/verify-runtime-feasibility.sh` (Embedded WASI without debug information, Swift 6.4.1 release), both through the `sql:graph` invocation; graph-enabled Embedded debug builds do not terminate before a 6.4.x release containing swiftlang/swift#93133 |
 | lifecycle, admission, and payload ownership hold | native test graph run through `scripts/xcode-test-harness` per trait set, with no reuse of DerivedData across trait graphs |
 | Cloudflare rejects unsupported index policies | the vector capability-admission contracts present only in the `AllRuntimeFeatures` graph |
 | `MultiBase` topology and layout validation hold | the `MultiBase` trait graph, which adds the storage layout contracts |
@@ -415,7 +415,7 @@ Wire failures retain their original classification.
 | `SQLApplicationSessionTests.referenceReopenAfterShutdown` | Authoritative shutdown followed by a new runtime over the same reference storage reads the committed value |
 
 The native restart fixture uses the owned InMemory Durable Object client and
-proves reference reopen behavior only. S18 owns exact Swift 6.4.0 release and
+proves reference reopen behavior only. S18 owns exact Swift 6.4.1 release and
 matching SDK reactor execution, a distinct reactor address space, and real
 workerd persistence/restart evidence. The application fixtures are reused
 there; native or mock success does not substitute for that gate. Historical
@@ -429,7 +429,7 @@ harness owners.
 Release 26.1026.0 consumes the published Framework, Kit and Storage 26.1026.0
 URL tags; the SQL conformance consumer also selects Client 26.1026.0. The
 Worker package version identifies the matching host artifact. The deployed
-reactor and its release gates retain Swift 6.4.0 with the matching standard
+reactor and its release gates retain Swift 6.4.1 with the matching standard
 and Embedded SDKs; portable evidence from another compiler is not a substitute.
 FIFO admission, opaque context/request ownership, budgets, shutdown and
 restart persistence remain the existing host contracts. The previously

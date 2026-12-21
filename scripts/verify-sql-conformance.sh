@@ -8,13 +8,13 @@
 # check, so they live in a separate measurement package that resolves this
 # working tree by path and never enters the release gate reactor. Debug
 # builds are required by the testable imports. Both lanes are pinned to the
-# Swift 6.4.0 release and its matching WASM SDKs.
+# Swift 6.4.1 release and its matching WASM SDKs.
 
 set -eu
 
 repository_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 package_path="$repository_root/Verification/SQLConformance"
-required_release=swift-6.4.0-RELEASE
+required_release=swift-6.4.1-RELEASE
 swift_executable=${SWIFT_EXECUTABLE:-"${HOME:?}/Library/Developer/Toolchains/$required_release.xctoolchain/usr/bin/swift"}
 build_root=${DATABASE_SQL_CONFORMANCE_BUILD_PATH:-"$repository_root/.build/sql-conformance"}
 case "$build_root" in

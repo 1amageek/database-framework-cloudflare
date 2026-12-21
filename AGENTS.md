@@ -53,22 +53,22 @@
 - Run `node scripts/verify-service-adapter.mjs` and require generated Wrangler
   binding types, TypeScript checking, and the complete dry-run deployment-size
   gate to pass from a rendered isolated service workspace.
-- Run `scripts/verify-runtime-feasibility.sh` with the fixed Swift 6.4.0
-  release toolchain and its `swift-6.4.0-RELEASE_wasm-embedded` SDK, the same
+- Run `scripts/verify-runtime-feasibility.sh` with the fixed Swift 6.4.1
+  release toolchain and its `swift-6.4.1-RELEASE_wasm-embedded` SDK, the same
   pair `Adapter/sweb.json` uses for deployed reactors. The gate
   must compile and link every selected runtime product, reject forbidden host
   adapters, verify the reactor ABI, enforce artifact and address-space limits,
   instantiate the reactor, and complete the workerd restart-persistence smoke
   test.
-- Run `scripts/verify-standard-wasm-graph.sh` with the fixed Swift 6.4.0
-  release toolchain and its matching `swift-6.4.0-RELEASE_wasm` SDK. It builds
+- Run `scripts/verify-standard-wasm-graph.sh` with the fixed Swift 6.4.1
+  release toolchain and its matching `swift-6.4.1-RELEASE_wasm` SDK. It builds
   the verification reactor for standard WASI with only `GraphIndexes` and
   requires the `sql:graph` invocation to report five verified SQL/SPARQL cases.
   It owns standard WASI graph evidence; the Embedded feasibility gate runs the
   same `sql:graph` invocation without debug information, because graph-enabled
-  Embedded debug builds do not terminate with Swift 6.4.0
+  Embedded debug builds did not terminate with Swift 6.4.0
   (swiftlang/swift#93133).
-- Run `scripts/verify-sql-conformance.sh` with the same Swift 6.4.0 release
+- Run `scripts/verify-sql-conformance.sh` with the same Swift 6.4.1 release
   and its `_wasm` and `_wasm-embedded` SDKs. It builds the measurement package
   in `Verification/SQLConformance` for both lanes and requires every portable
   SQL group from S05 through S17, including the reactor reopen checks, to

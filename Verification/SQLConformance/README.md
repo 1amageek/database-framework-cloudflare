@@ -20,7 +20,7 @@ sh scripts/verify-sql-conformance.sh
 ```
 
 The script builds standard and Embedded WASI debug reactors with the Swift
-6.4.0 release and executes every group through
+6.4.1 release and executes every group through
 `Workers/CloudflareDatabaseRuntime/scripts/verify-sql-conformance-reactor.ts`,
 including the reactor reopen checks for S11, S13, S15 and S16. Set
 `DATABASE_SQL_CONFORMANCE_LANES` to `wasm` or `embedded` to run one lane.

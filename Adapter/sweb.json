@@ -29,9 +29,9 @@
         "cloudflare.databaseID": "application",
         "cloudflare.maximumCompressedWorkerBytes": "3145728",
         "cloudflare.workerName": "cloudflare-database",
-        "swiftSDK": "swift-6.4.0-RELEASE_wasm-embedded",
-        "swiftSnapshot": "swift-6.4.0-RELEASE",
-        "swiftToolchain": "org.swift.640202609131a"
+        "swiftSDK": "swift-6.4.1-RELEASE_wasm-embedded",
+        "swiftSnapshot": "swift-6.4.1-RELEASE",
+        "swiftToolchain": "org.swift.641202610071a"
       },
       "operations": {
         "prepare": [

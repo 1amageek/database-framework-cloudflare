@@ -3,11 +3,11 @@ import Foundation
 import PackageDescription
 
 // The Embedded WASI SDK ships Unicode tables outside the default linker search
-// path. Resolve the archive from the fixed Swift 6.4.0 SDK so every reactor
+// path. Resolve the archive from the fixed Swift 6.4.1 SDK so every reactor
 // build links the same standard-library support without adding it to the
 // runtime dependency graph.
 let unicodeDataArchiveDirectory: String? = {
-    let snapshot = "swift-6.4.0-RELEASE_wasm"
+    let snapshot = "swift-6.4.1-RELEASE_wasm"
     let relativePath = "\(snapshot).artifactbundle/\(snapshot)/wasm32-unknown-wasip1/swift.xctoolchain/usr/lib/swift/embedded/wasm32-unknown-wasip1"
     let fileManager = FileManager.default
     let userHomeDirectory = fileManager.homeDirectoryForCurrentUser

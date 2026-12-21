@@ -326,7 +326,7 @@ the selected link graph, performs a real typed `DBContainer` write/read through
 Durable Object SQLite, and repeats the read after a workerd restart. It also
 enforces Worker size, address-space, startup, ownership, and platform adapter
 constraints. The standard WASM graph lane builds the same reactor for
-standard WASI with `GraphIndexes` on the Swift 6.4.0 release and verifies SQL
+standard WASI with `GraphIndexes` on the Swift 6.4.1 release and verifies SQL
 `SPARQL()` rewriting and direct SPARQL through Durable Object SQLite. The SQL
 conformance lanes build the separate `Verification/SQLConformance` measurement
 package for standard and Embedded WASI and run every portable SQL group.

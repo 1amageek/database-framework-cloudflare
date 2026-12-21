@@ -7,12 +7,12 @@
 # gate in verify-runtime-feasibility.sh runs the same sql:graph invocation
 # without debug information, because graph-enabled Embedded debug builds do
 # not terminate with Swift 6.4.0 (swiftlang/swift#93133). This lane is pinned
-# to the Swift 6.4.0 release and its matching standard WASM SDK.
+# to the Swift 6.4.1 release and its matching standard WASM SDK.
 
 set -eu
 
 repository_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-required_release=swift-6.4.0-RELEASE
+required_release=swift-6.4.1-RELEASE
 required_wasm_sdk=${required_release}_wasm
 swift_executable=${SWIFT_EXECUTABLE:-"${HOME:?}/Library/Developer/Toolchains/$required_release.xctoolchain/usr/bin/swift"}
 build_path=${DATABASE_RUNTIME_BUILD_PATH:-"$repository_root/.build/standard-wasm-graph"}

@@ -27,6 +27,9 @@ const temporaryRoot = await mkdtemp(
 );
 
 try {
+  const compilerCheck = join(temporaryRoot, "check-toolchain");
+  run("swiftc", ["-parse-as-library", "scripts/check-toolchain.swift", "-o", compilerCheck], repositoryRoot);
+  run(compilerCheck, [], repositoryRoot);
   await verifyTemplateReferences();
   const serviceRoot = join(temporaryRoot, "service");
   await cp(join(templateRoot, "cloudflare"), join(serviceRoot, "cloudflare"), {

@@ -9,9 +9,9 @@ import PackageDescription
 // release gate reactor.
 
 // The WASI SDKs ship Unicode tables beside their Embedded libraries. Resolve
-// the archive from the fixed Swift 6.4.0 SDK, as the enclosing package does.
+// the archive from the fixed Swift 6.4.1 SDK, as the enclosing package does.
 let unicodeDataArchiveDirectory: String? = {
-    let sdk = "swift-6.4.0-RELEASE_wasm"
+    let sdk = "swift-6.4.1-RELEASE_wasm"
     let relativePath = "\(sdk).artifactbundle/\(sdk)/wasm32-unknown-wasip1/swift.xctoolchain/usr/lib/swift/embedded/wasm32-unknown-wasip1"
     let fileManager = FileManager.default
     let userHomeDirectory = fileManager.homeDirectoryForCurrentUser
@@ -74,7 +74,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/1amageek/storage-kit.git",
-            from: "26.1026.0"
+            revision: "0028d7cf8d68c3a175ecf9fcd1351224cd70de8c"
         ),
         .package(
             url: "https://github.com/1amageek/database-client.git",

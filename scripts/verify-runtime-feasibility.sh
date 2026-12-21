@@ -5,7 +5,7 @@ set -eu
 repository_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 swift_executable=${SWIFT_EXECUTABLE:-}
 swift_wasm_sdk=${SWIFT_EMBEDDED_WASM_SDK:-}
-required_snapshot=swift-6.4.0-RELEASE
+required_snapshot=swift-6.4.1-RELEASE
 required_wasm_sdk=${required_snapshot}_wasm-embedded
 runtime_traits=${DATABASE_RUNTIME_TRAITS:-AllRuntimeFeatures}
 build_path=${DATABASE_RUNTIME_BUILD_PATH:-"$repository_root/.build/release-gate"}
