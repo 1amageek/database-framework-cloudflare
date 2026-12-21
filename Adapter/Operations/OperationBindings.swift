@@ -26,3 +26,15 @@ public enum OperationBindings {
         return lines.joined(separator:"\n") + "\n"
     }
 }
+
+extension OperationBindings {
+    /// Emits only the names in the closed catalog, in the same order as the lease.
+    public static func transactionSource(for catalog: OperationCatalog) throws -> String {
+        let commands = try catalog.transactionCommands()
+        let entries = commands.map { "    case `\($0.name)`" }
+        let bindings = commands.map { "        case .`\($0.name)`: return \"\($0.name)\"" }
+        let cases = ["enum Command: Equatable {"] + entries
+        let body = ["    var binding: Value {", "        switch self {"] + bindings
+        return (cases + body + ["        }","    }","}"]).joined(separator:"\n")
+    }
+}

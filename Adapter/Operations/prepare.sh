@@ -28,3 +28,5 @@ cp "$here/ChangeMeasurement.mjs" "$work/"
 mv "$work/ChangeMeasurement.mjs" "$output/"
 cp "$here/OperationSources.mjs" "$work/"
 mv "$work/OperationSources.mjs" "$output/"
+cp "$here/TransactionSession.ts" "$output/"
+if [[ -f Commands.swift ]]; then mv Commands.swift "$output/"; fi
