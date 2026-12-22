@@ -66,7 +66,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/1amageek/database-framework.git",
-            from: "26.1221.1"
+            from: "26.1222.3"
         ),
         .package(
             url: "https://github.com/1amageek/database-kit.git",
@@ -74,7 +74,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/1amageek/storage-kit.git",
-            from: "26.1221.1"
+            from: "26.1222.1"
         ),
         .package(
             url: "https://github.com/1amageek/database-client.git",

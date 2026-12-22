@@ -121,7 +121,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/1amageek/database-framework.git",
-            from: "26.1221.1",
+            from: "26.1222.3",
             traits: databaseFrameworkDependencyTraits
         ),
         .package(
@@ -131,7 +131,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/1amageek/storage-kit.git",
-            from: "26.1221.1"
+            from: "26.1222.1"
         ),
     ],
     targets: [

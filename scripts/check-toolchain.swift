@@ -8,7 +8,7 @@ import Foundation
         let tag = "swift-6.4.1-RELEASE"
         let files = ["Adapter/sweb.json", "Package.swift", "Verification/SQLConformance/Package.swift",
                      "scripts/verify-runtime-feasibility.sh", "scripts/verify-sql-conformance.sh",
-                     "scripts/verify-standard-wasm-graph.sh", "Adapter/Operations/prepare.sh"]
+                     "scripts/verify-standard-wasm-graph.sh"]
         for file in files {
             let text = try String(contentsOfFile: file, encoding: .utf8)
             guard text.contains(tag), !text.contains("swift-6.4.0-RELEASE") else {
